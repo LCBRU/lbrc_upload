@@ -134,7 +134,7 @@ jsonschema-specifications==2025.9.1
     # via jsonschema
 kombu==5.6.2
     # via celery
-lbrc-flask @ git+https://github.com/LCBRU/lbrc_flask.git@f7b020b327677483cd96338f194d588eb79b1c50
+lbrc-flask @ git+https://github.com/LCBRU/lbrc_flask.git@f67df4adb51a20f7267ab1cc64f4b454c8cf5e2e
     # via -r requirements.in
 ldap3==2.10.2rc3
     # via lbrc-flask
