@@ -1,0 +1,27 @@
+{% extends "admin/model/edit.html" %}
+
+{% block edit_form %}
+    {{ super() }}
+
+    <dl>
+        {% for key, label, studies in [
+            ("owned_studies", "Owned Studies", model.owned_studies),
+            ("collaborator_studies", "Collaborating Studies", model.collaborator_studies),
+        ] %}
+            <dt>{{ label }}</dt>
+            <dd id="{{ key }}">
+                <ul class="list-unstyled">
+                    {% for study in admin_view.study_list(studies) %}
+                        <li>
+                            <a href="{{ url_for('study.edit_view', id=study.id, url=request.full_path) }}">
+                                {{ study.name }}
+                            </a>
+                        </li>
+                    {% else %}
+                        <li>None</li>
+                    {% endfor %}
+                </ul>
+            </dd>
+        {% endfor %}
+    </dl>
+{% endblock %}

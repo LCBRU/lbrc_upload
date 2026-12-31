@@ -31,6 +31,7 @@ class StudyView(AdminCustomView):
 
 class UserView(AdminCustomView):
 
+    edit_template = "admin/edit_user.html"
     form_args: typing.ClassVar = {
         "email": {"validators": [validators.DataRequired()]},
     }
@@ -53,6 +54,10 @@ class UserView(AdminCustomView):
         User.last_name,
         User.email,
     ]
+
+    @staticmethod
+    def study_list(studies):
+        return studies.with_entities(Study.id, Study.name).order_by(Study.name, Study.id)
 
 
 class SiteView(AdminCustomView):
